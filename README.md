@@ -1,237 +1,189 @@
-# Pakistan Route Planner
+# 🗺️ Pakistan Route Planner
 
-A practical web application that finds the fastest routes between Pakistani cities using **Dijkstra's shortest path algorithm** applied to a real-world geographic dataset.
+A powerful route planning application that finds the shortest path between Pakistani cities using **Dijkstra's Algorithm**. Features both **Streamlit** and **Flask** interfaces.
 
-## Project Overview
+## 🌟 Features
 
-This project demonstrates how to:
-- **Clean and prepare** real-world geographic data (277 Pakistani cities)
-- **Build graph data structures** using city coordinates and distance thresholds
-- **Implement Dijkstra's algorithm** for finding optimal routes
-- **Deploy a web interface** for user-friendly route planning
+- **Dijkstra's Algorithm**: Finds optimal shortest routes between any two cities
+- **277 Pakistani Cities**: Complete coverage of major cities across Pakistan
+- **Dual Interfaces**:
+  - **Streamlit**: Modern, interactive web interface (http://localhost:8501)
+  - **Flask**: Traditional HTML/CSS/JavaScript interface (http://localhost:5000)
+- **Route Details**: View complete path, segment distances, and statistics
+- **Graph Statistics**: See connection information and network metrics
+- **Distance Calculations**: Haversine formula for accurate geographic distances
 
-## Project Structure
+## 📋 Project Structure
 
 ```
-├── data_preparation.py          # Phase 1: Data cleanup and filtering
-├── dijkstra_algorithm.py        # Phase 2: Dijkstra's algorithm implementation
-├── app.py                       # Flask backend server
-├── templates/
-│   └── index.html              # Web interface
-├── static/
-│   ├── style.css               # Styling
-│   └── script.js               # Frontend logic
-├── pakistan_cities_cleaned.csv  # Cleaned dataset (277 cities)
-└── simplemaps_worldcities_basicv1.901/
-    └── worldcities.csv         # Source dataset (48,059 cities)
+.
+├── streamlit_app.py                 # Streamlit frontend (recommended)
+├── app.py                           # Flask backend
+├── dijkstra_algorithm.py            # Core pathfinding algorithm
+├── data_preparation.py              # Data cleaning and processing
+├── pakistan_cities_cleaned.csv      # 277 Pakistani cities dataset
+├── requirements.txt                 # Python dependencies
+├── templates/                       # Flask HTML templates
+│   └── index.html
+└── static/                          # Flask static assets
+    ├── style.css
+    └── script.js
 ```
 
-## Installation & Setup
+## 🚀 Quick Start
 
-### 1. Install Required Dependencies
+### Prerequisites
+- Python 3.7+
+- pip (Python package manager)
 
-```powershell
-pip install pandas flask
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/pakistan-route-planner.git
+   cd pakistan-route-planner
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+### Running the Application
+
+#### Option 1: Streamlit (Recommended)
+```bash
+streamlit run streamlit_app.py
 ```
+Opens at: **http://localhost:8501**
 
-### 2. Prepare Data (Phase 1)
-
-Run the data preparation script to clean the world cities dataset:
-
-```powershell
-cd c:\Users\admin\Desktop\Algo
-python data_preparation.py
+#### Option 2: Flask
+```bash
+python app.py
 ```
+Opens at: **http://localhost:5000**
 
-**Output:**
-- Filters 48,059 world cities down to 277 Pakistani cities
-- Extracts: City Name, Latitude, Longitude
-- Removes duplicates and validates coordinates
-- Saves cleaned data to `pakistan_cities_cleaned.csv`
-
-### 3. Test the Algorithm (Phase 2)
-
-Test Dijkstra's algorithm with sample routes:
-
-```powershell
+#### Option 3: Test Algorithm Directly
+```bash
 python dijkstra_algorithm.py
 ```
 
-**Output:**
-- Loads 277 cities
-- Builds graph with 7,750 edges (distance threshold: 200 km)
-- Tests 3 example routes (Karachi→Lahore, Islamabad→Peshawar, Quetta→Lahore)
-- Shows path and total distance for each route
+## 💻 Usage
 
-## Running the Application
+1. **Select Cities**: Choose starting and destination cities from dropdowns
+2. **Calculate Route**: Click "Calculate Route" button
+3. **View Results**: See:
+   - Complete path with intermediate cities
+   - Distance for each segment
+   - Total distance
+   - Number of hops and average segment distance
 
-### Start the Flask Server
+## 📊 Example Routes
 
-```powershell
-python app.py
+- **Karachi → Lahore**: 1,045 km
+- **Islamabad → Peshawar**: 142 km  
+- **Quetta → Lahore**: 734 km
+
+## 🔧 Technical Details
+
+### Algorithm: Dijkstra's Shortest Path
+- **Time Complexity**: O((V + E) log V)
+- **Space Complexity**: O(V)
+- **Implementation**: Min-heap based priority queue
+- **Distance Metric**: Haversine formula (accurate for geographic coordinates)
+
+### Data Statistics
+- **Total Cities**: 277 Pakistani cities
+- **Total Connections**: 7,750 edges
+- **Distance Threshold**: 200 km (cities within this distance are connected)
+- **Coordinate System**: WGS84 (Latitude/Longitude)
+
+## 📦 Dependencies
+
+- Flask 3.1.2
+- Streamlit 1.52.1
+- Pandas 2.3.3
+- Flask-CORS 6.0.1
+- Altair (for visualizations)
+- NumPy (for calculations)
+
+See `requirements.txt` for complete list.
+
+## 📝 Files Description
+
+| File | Purpose |
+|------|---------|
+| `streamlit_app.py` | Main Streamlit interface with city selection and route display |
+| `app.py` | Flask backend with REST API endpoints |
+| `dijkstra_algorithm.py` | Core algorithm implementation and CityGraph class |
+| `data_preparation.py` | Data cleaning script for Pakistani cities extraction |
+| `requirements.txt` | Python package dependencies |
+| `pakistan_cities_cleaned.csv` | Cleaned dataset of 277 cities with coordinates |
+
+## 🎯 API Endpoints (Flask)
+
+- `GET /` - Serve main HTML page
+- `GET /api/cities` - Get list of all cities
+- `GET /api/graph-info` - Get graph statistics
+- `POST /api/find-route` - Calculate route between two cities
+- `GET /api/neighbors` - Get neighboring cities
+
+## 🔄 How It Works
+
+1. **Data Loading**: Loads 277 Pakistani cities from CSV
+2. **Graph Building**: Creates adjacency list with cities within 200km distance
+3. **User Input**: Accepts start and destination cities
+4. **Pathfinding**: Applies Dijkstra's algorithm to find shortest path
+5. **Results Display**: Shows complete route with distances and statistics
+
+## 🚀 Performance
+
+- **Graph Loading**: < 1 second
+- **Route Calculation**: < 100ms for typical queries
+- **Graph Size**: 277 vertices, 7,750 edges
+
+## 🐛 Troubleshooting
+
+### Port Already in Use
+Kill existing processes:
+```bash
+taskkill /IM python.exe /F
 ```
 
-You'll see:
-```
-Initializing city graph...
-✓ City graph loaded successfully
-Starting Flask server on http://localhost:5000
+### Module Not Found
+```bash
+pip install -r requirements.txt
 ```
 
-### Open in Browser
+### Streamlit Email Prompt
+Create `.streamlit/config.toml`:
+```toml
+[client]
+showErrorDetails = false
 
-Navigate to: **http://localhost:5000**
-
-### Using the Route Planner
-
-1. Select a **Starting City** from the dropdown
-2. Select a **Destination City** from the dropdown
-3. Click **Find Route**
-4. View the optimal path with:
-   - Sequence of cities
-   - Distance between each segment
-   - Total distance in kilometers
-
-## Algorithm Details
-
-### Dijkstra's Algorithm
-
-**Implementation:** `dijkstra_algorithm.py`
-
-- **Time Complexity:** O((V + E) log V) using min-heap
-- **Space Complexity:** O(V)
-- **Features:**
-  - Finds the shortest path between any two cities
-  - Handles disconnected graph (returns error if no path exists)
-  - Returns both the path and intermediate distances
-
-### Graph Construction
-
-- **Vertices:** 277 Pakistani cities
-- **Edges:** 7,750 edges
-- **Edge Weight:** Haversine distance (km) between cities
-- **Connectivity:** Cities within 200 km are connected
-
-### Data Source
-
-- **World Cities Dataset:** 48,059 cities globally
-- **Filtered to:** Pakistan only (277 cities)
-- **Coordinates:** WGS84 (Latitude/Longitude)
-
-## Example Routes
-
-The system can find routes like:
-
-```
-Karachi → Lahore: 1045.03 km
-  1. Karachi
-  2. Sehwan (193.16 km)
-  3. Thari Mir Wah (103.2 km)
-  4. Mirpur Mathelo (139.81 km)
-  5. Liaquatpur (172.13 km)
-  6. Gahi Mammar (132.21 km)
-  7. Sahiwal (150.92 km)
-  8. Lahore (153.6 km)
-
-Islamabad → Peshawar: 142.72 km
-  Direct connection in 1 hop
-
-Quetta → Lahore: 734.75 km
-  Via Ziarat, Zhob, Mankera, Faisalabad
+[logger]
+level = "error"
 ```
 
-## API Endpoints
+## 📚 Documentation
 
-### `GET /api/cities`
-Returns list of all 277 Pakistani cities (sorted alphabetically)
+- `README.md` - This file
+- `FINAL_PROJECT_SUMMARY.md` - Comprehensive project overview
+- `WORKING_SOLUTION.md` - Setup and troubleshooting guide
+- `AI_PROMPTS_DOCUMENTATION.md` - AI assistance documentation
 
-### `POST /api/find-route`
-Finds shortest route between two cities
+## 📄 License
 
-**Request:**
-```json
-{
-  "start": "Karachi",
-  "end": "Lahore"
-}
-```
+MIT License - feel free to use this project for educational and commercial purposes.
 
-**Response:**
-```json
-{
-  "start": "Karachi",
-  "end": "Lahore",
-  "path": ["Karachi", "Sehwan", "Thari Mir Wah", ...],
-  "total_distance": 1045.03,
-  "distances": [193.16, 103.2, 139.81, ...]
-}
-```
+## 🤝 Contributing
 
-### `GET /api/graph-info`
-Returns graph statistics
-
-**Response:**
-```json
-{
-  "total_cities": 277,
-  "total_edges": 7750,
-  "average_degree": 55.96,
-  "threshold_km": 200
-}
-```
-
-## Technical Stack
-
-- **Backend:** Python, Flask
-- **Frontend:** HTML5, CSS3, JavaScript (Vanilla)
-- **Algorithm:** Dijkstra's Shortest Path Algorithm
-- **Data Processing:** Pandas
-- **Geographic Calculation:** Haversine Formula
-
-## Performance
-
-- **Graph Loading:** ~1 second (277 cities)
-- **Route Finding:** <100ms for average routes
-- **Web Interface:** Responsive and lightweight
-
-## Troubleshooting
-
-### "ModuleNotFoundError: No module named 'pandas'"
-```powershell
-pip install pandas
-```
-
-### "ModuleNotFoundError: No module named 'flask'"
-```powershell
-pip install flask
-```
-
-### No route found between cities
-- The cities might be too far apart (beyond 200 km threshold)
-- The graph connectivity is limited by the distance threshold
-- Try using cities closer to each other
-
-## Future Enhancements
-
-- Add more distance metrics (straight line, time-based)
-- Implement A* algorithm for faster pathfinding
-- Add intermediate waypoints
-- Visualize routes on a map
-- Store and display route history
-- Multi-language support
-
-## License
-
-This project uses the SimpleMaps World Cities dataset.
-
-## Author
-
-Created for educational purposes to demonstrate:
-- Data cleaning and preparation
-- Graph theory and algorithms
-- Web application development
-- Real-world problem solving
+Contributions are welcome! Feel free to:
+- Report bugs
+- Suggest improvements
+- Submit pull requests
+- Add more cities or features
 
 ---
 
-**Ready to find your route? Start the server and explore!** 🗺️
+**Happy Route Planning! 🗺️✨**
