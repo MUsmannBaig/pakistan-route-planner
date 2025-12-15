@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Route Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗺️ Pakistan Route Planner</h1>
+            <p>Find the fastest route between Pakistani cities</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="start-city">Starting City:</label>
+                    <select id="start-city">
+                        <option value="">-- Select a city --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="end-city">Destination City:</label>
+                    <select id="end-city">
+                        <option value="">-- Select a city --</option>
+                    </select>
+                </div>
+
+                <button id="find-route-btn">Find Route</button>
+            </div>
+
+            <div class="results-section">
+                <div id="loading" class="hidden">
+                    <p>🔍 Finding the best route...</p>
+                </div>
+
+                <div id="route-result" class="hidden">
+                    <h2>Route Found!</h2>
+                    <div id="route-details"></div>
+                </div>
+
+                <div id="error-message" class="hidden">
+                    <p id="error-text"></p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Route Planner | Using Graph Algorithms to find optimal paths</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
